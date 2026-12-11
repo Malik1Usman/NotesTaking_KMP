@@ -39,7 +39,7 @@ jobs:
       - name: Zip .app Bundle for Simulator
         run: |
           cd iosApp/build/DerivedData/Build/Products/Debug-iphonesimulator
-          zip -r iosApp.app.zip iosApp.app
+          zip -r iosApp.app.zip *.app
 
       - name: Upload iOS App Artifact
         uses: actions/upload-artifact@v4
