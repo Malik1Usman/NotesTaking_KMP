@@ -1,4 +1,3 @@
-
 name: Build iOS Simulator App
 
 on:
@@ -18,6 +17,9 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+
+      - name: Make Gradle Wrapper Executable
+        run: chmod +x gradlew
 
       - name: Build Kotlin Multiplatform Framework
         run: ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64
