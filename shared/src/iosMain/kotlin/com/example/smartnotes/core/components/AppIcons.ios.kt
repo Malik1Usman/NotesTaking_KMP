@@ -11,11 +11,12 @@ private val defaultVector = ImageVector.Builder(
     defaultHeight = 24.dp,
     viewportWidth = 24f,
     viewportHeight = 24f
-).path(fill = SolidColor(Color.Black)) {
-    moveTo(4f, 4f)
-    lineTo(20f, 4f)
-    lineTo(20f, 20f)
-    lineTo(4f, 20f)
+).path(fill = SolidColor(Color(0xFF6C4FE0))) {
+    moveTo(12f, 2f)
+    curveTo(6.48f, 2f, 2f, 6.48f, 2f, 12f)
+    curveTo(2f, 17.52f, 6.48f, 22f, 12f, 22f)
+    curveTo(17.52f, 22f, 22f, 17.52f, 22f, 12f)
+    curveTo(22f, 6.48f, 17.52f, 2f, 12f, 2f)
     close()
 }.build()
 
