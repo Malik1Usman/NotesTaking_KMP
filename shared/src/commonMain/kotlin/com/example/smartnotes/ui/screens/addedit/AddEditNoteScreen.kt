@@ -38,7 +38,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
@@ -95,17 +94,14 @@ fun AddEditNoteScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(AppColors.Background)
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .imePadding()
-            .padding(horizontal = 20.dp)
     ) {
 
-        // ---- Top bar ----
+        // ---- Top bar (fixed below status bar) ----
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 16.dp),
+                .statusBarsPadding()
+                .padding(horizontal = 20.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             CircleIconButton(
@@ -176,12 +172,14 @@ fun AddEditNoteScreen(
             }
         }
 
-        // ---- Scrollable content ----
+        // ---- Scrollable content (weight 1f, imePadding) ----
         Column(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 8.dp)
         ) {
 
             val cardShape = RoundedCornerShape(20.dp)
@@ -285,47 +283,52 @@ fun AddEditNoteScreen(
             Spacer(Modifier.height(16.dp))
         }
 
-        // ---- Formatting toolbar ----
+        // ---- Formatting toolbar (anchored above keyboard/navigation bar) ----
         val toolbarShape = RoundedCornerShape(20.dp)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 14.dp, top = 4.dp)
+                .navigationBarsPadding()
+                .imePadding()
+                .background(AppColors.Background)
+                .padding(horizontal = 20.dp, vertical = 8.dp)
                 .shadow(6.dp, toolbarShape)
                 .clip(toolbarShape)
                 .background(AppColors.Surface)
                 .border(BorderStroke(1.dp, AppColors.Border), toolbarShape)
-                .padding(vertical = 6.dp),
+                .padding(vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            ToolbarButton(AppIcons.Bold, "Bold") { body = wrapSelection(body, "**") }
-            ToolbarButton(AppIcons.Italic, "Italic") { body = wrapSelection(body, "*") }
-            ToolbarButton(AppIcons.Underline, "Underline") { body = wrapSelection(body, "__") }
-            ToolbarButton(AppIcons.BulletList, "Bulleted list") { body = toggleBullet(body) }
-            ToolbarButton(AppIcons.NumberList, "Numbered list") { body = toggleNumbered(body) }
+            ToolbarButton("B", "Bold") { body = wrapSelection(body, "**") }
+            ToolbarButton("I", "Italic") { body = wrapSelection(body, "*") }
+            ToolbarButton("U", "Underline") { body = wrapSelection(body, "__") }
+            ToolbarButton("•", "Bulleted list") { body = toggleBullet(body) }
+            ToolbarButton("1.", "Numbered list") { body = toggleNumbered(body) }
         }
     }
 }
 
 @Composable
 private fun ToolbarButton(
-    icon: ImageVector,
+    label: String,
     description: String,
     onClick: () -> Unit
 ) {
     Box(
         modifier = Modifier
-            .size(44.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .size(40.dp)
+            .clip(RoundedCornerShape(10.dp))
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = description,
-            tint = AppColors.TextPrimary,
-            modifier = Modifier.size(22.dp)
+        Text(
+            text = label,
+            style = AppTypography.SectionTitle.copy(
+                color = AppColors.TextPrimary,
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp
+            )
         )
     }
 }
