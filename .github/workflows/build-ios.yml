@@ -37,18 +37,20 @@ jobs:
                      CODE_SIGNING_ALLOWED=NO
 
       - name: Package iOS Artifacts
+        shell: bash
         run: |
-          cd iosApp/build/DerivedData/Build/Products/Debug-iphonesimulator
+          BUILD_DIR="iosApp/build/DerivedData/Build/Products/Debug-iphonesimulator"
+          cd "$BUILD_DIR"
           APP_NAME=$(ls -d *.app | head -n 1)
           echo "Found app: $APP_NAME"
           
-          # 1. Root-level zip for standard simulators
-          zip -r ../../../iosApp-simulator.zip "$APP_NAME"
+          # 1. Root-level zip
+          zip -r "$GITHUB_WORKSPACE/iosApp-simulator.zip" "$APP_NAME"
           
-          # 2. Payload structure (.ipa format) for platforms expecting Payload/App.app
-          cd ../../../../..
-          mkdir -p Payload
-          cp -r iosApp/build/DerivedData/Build/Products/Debug-iphonesimulator/*.app Payload/
+          # 2. .ipa structure (Payload/App.app)
+          mkdir -p "$GITHUB_WORKSPACE/Payload"
+          cp -r "$APP_NAME" "$GITHUB_WORKSPACE/Payload/"
+          cd "$GITHUB_WORKSPACE"
           zip -r iosApp.ipa Payload
 
       - name: Upload iOS App Artifacts
