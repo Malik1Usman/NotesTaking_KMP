@@ -36,13 +36,25 @@ jobs:
                      CODE_SIGNING_REQUIRED=NO \
                      CODE_SIGNING_ALLOWED=NO
 
-      - name: Zip .app Bundle for Simulator
+      - name: Package iOS Artifacts
         run: |
           cd iosApp/build/DerivedData/Build/Products/Debug-iphonesimulator
-          zip -r iosApp.app.zip *.app
+          APP_NAME=$(ls -d *.app | head -n 1)
+          echo "Found app: $APP_NAME"
+          
+          # 1. Root-level zip for standard simulators
+          zip -r ../../../iosApp-simulator.zip "$APP_NAME"
+          
+          # 2. Payload structure (.ipa format) for platforms expecting Payload/App.app
+          cd ../../../../..
+          mkdir -p Payload
+          cp -r iosApp/build/DerivedData/Build/Products/Debug-iphonesimulator/*.app Payload/
+          zip -r iosApp.ipa Payload
 
-      - name: Upload iOS App Artifact
+      - name: Upload iOS App Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: iosApp-simulator
-          path: iosApp/build/DerivedData/Build/Products/Debug-iphonesimulator/iosApp.app.zip
+          name: iosApp-artifacts
+          path: |
+            iosApp-simulator.zip
+            iosApp.ipa
